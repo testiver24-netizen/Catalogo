@@ -35,4 +35,7 @@ class Producto extends Model
     {
         return $this->belongsTo(Categoria::class);
     }
+    public function fotos(){
+        return $this->hasMany(ProductoFoto::class);
+    }
 }

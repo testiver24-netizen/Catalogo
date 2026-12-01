@@ -35,6 +35,11 @@ new class extends Component
                     </x-nav-link>
                 </div>
                 <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
+                    <x-nav-link :href="route('admin.ajustes.index')" :active="request()->routeIs('admin.ajustes.index')" wire:navigate>
+                        Ajustes
+                    </x-nav-link>
+                </div>
+                <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
                     <x-nav-link :href="route('admin.categorias.index')" :active="request()->routeIs('admin.categorias.index')" wire:navigate>
                         Categorias
                     </x-nav-link>
@@ -42,6 +47,11 @@ new class extends Component
                 <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
                     <x-nav-link :href="route('admin.productos.index')" :active="request()->routeIs('admin.productos.index')" wire:navigate>
                         productos
+                    </x-nav-link>
+                </div>
+                <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
+                    <x-nav-link :href="route('admin.productoFotos')" :active="request()->routeIs('admin.productoFotos')" wire:navigate>
+                       fotos de productos
                     </x-nav-link>
                 </div>
             </div>

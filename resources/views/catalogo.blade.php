@@ -10,15 +10,15 @@
 
 @php
     // === DATOS DE TU NEGOCIO (cámbialos) ===
-    $negocio   = 'Casa Consul';
-    $slogan    = 'Los mejores productos al mejor precio';
-    $whatsapp  = '59170000000';            // código país + número, sin + ni espacios
-    $telefono  = '+591 70000000';
-    $email     = 'contacto@mitienda.com';
-    $direccion = 'Av. Principal #123, Villa Yapacaní, Santa Cruz';
-    $horario   = 'Lun a Sáb: 8:00 - 20:00';
+    $negocio   = $ajustes->nombre_empresa?? '-';
+    $slogan    =  $ajustes->descripcion_slogan?? '-';
+    $whatsapp  = $ajustes->whatsapp_numero?? '-';            // código país + número, sin + ni espacios
+    $telefono  = $ajustes->telefono?? '-'; 
+    $email     = $ajustes->email?? '-';
+    $direccion = $ajustes->direccion?? '-';
+    $horario   = $ajustes->horario?? '-'; ;
     $facebook  = 'https://facebook.com/mitienda';
-    $mapaSrc   = 'https://www.google.com/maps?q=Villa+Yapacani,Santa+Cruz,Bolivia&output=embed';
+    $mapaSrc   = 'https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d14763.332039595049!2d-63.204675989329324!3d-17.792512698658093!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1ses!2sbo!4v1794715899643!5m2!1ses!2sbo';
     $fotos     = ['negocio/foto1.jpg', 'negocio/foto2.jpg', 'negocio/foto3.jpg', 'negocio/foto4.jpg']; // en public/negocio/
 @endphp
 
@@ -141,6 +141,9 @@
                             </div>
 
                             @if ($producto->stock > 0)
+                                {{-- Enlace al detalle que cubre la tarjeta --}}
+    <a href="{{ route('producto.detalle', $producto) }}"
+       class="absolute inset-0 z-0" aria-label="Ver detalle de {{ $producto->nombre }}"></a>
                                 <a target="_blank"
                                     href="https://wa.me/{{ $whatsapp }}?text={{ urlencode('Hola, me interesa: ' . $producto->nombre . ' (Bs ' . number_format($producto->precio_venta, 2) . ')') }}"
                                     class="mt-3 text-center bg-green-500 hover:bg-green-600 text-white text-sm font-semibold py-2 rounded-lg transition">
@@ -171,12 +174,24 @@
             <p class="text-center text-gray-500 text-sm mt-1 mb-8">Así es nuestra tienda por dentro y por fuera.</p>
 
             <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-                @foreach ($fotos as $foto)
+                {{-- @foreach ($fotos as $foto) --}}
                     <div class="aspect-square rounded-xl overflow-hidden bg-gray-100">
-                        <img src="{{ asset($foto) }}" alt="Foto de {{ $negocio }}" loading="lazy"
+                        <img src="{{ asset('storage/imgtienda/foto.jpg') }}" alt="Foto de " loading="lazy"
                             class="w-full h-full object-cover hover:scale-110 transition duration-500">
                     </div>
-                @endforeach
+                    <div class="aspect-square rounded-xl overflow-hidden bg-gray-100">
+                        <img src="{{ asset('storage/imgtienda/foto.jpg') }}" alt="Foto de " loading="lazy"
+                            class="w-full h-full object-cover hover:scale-110 transition duration-500">
+                    </div>
+                    <div class="aspect-square rounded-xl overflow-hidden bg-gray-100">
+                        <img src="{{ asset('storage/imgtienda/foto.jpg') }}" alt="Foto de " loading="lazy"
+                            class="w-full h-full object-cover hover:scale-110 transition duration-500">
+                    </div>
+                    <div class="aspect-square rounded-xl overflow-hidden bg-gray-100">
+                        <img src="{{ asset('storage/imgtienda/foto.jpg') }}" alt="Foto de " loading="lazy"
+                            class="w-full h-full object-cover hover:scale-110 transition duration-500">
+                    </div>
+                {{-- @endforeach --}}
             </div>
         </div>
     </section>
@@ -231,10 +246,16 @@
                         class="bg-green-500 hover:bg-green-600 text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition">
                         WhatsApp
                     </a>
-                    <a href="{{ $facebook }}" target="_blank"
+                    <a href="https://wa.me/{{ $whatsapp }}" target="_blank"
+                        class="bg-black hover:bg-dark-600 text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition">
+                        Tiktok
+                    </a>
+                    @if ($ajustes->facebook_url?? null)
+                      <a href="{{ $facebook }}" target="_blank"
                         class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition">
                         Facebook
-                    </a>
+                    </a>  
+                    @endif
                 </div>
             </div>
         </div>
